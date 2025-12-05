@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="OPERAÇÃO MARINHA — Projeto sobre Animais Marinhos em Extinção. Curiosidades, fatos científicos, galeria de imagens e FAQ para conscientização." />
+  <title>Operação Marinha — Animais Marinhos em Extinção</title>
+<!-- No <head>, para importar o CSS externo -->
+<link rel="stylesheet" href="style.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+</head>
+<body>
+  <header>
+    <div class="brand" aria-hidden="false">
+      <div class="logo" aria-hidden="true">OM</div>
+      <div class="title-block">
+        <h1>OPERAÇÃO MARINHA</h1>
+        <div class="subtitle">Projeto: Animais Marinhos em Extinção — Raphael, Danilo, Pedro, Pedro Coelho</div>
+      </div>
+    </div>
+
+    <nav aria-label="Navegação principal">
+      <a href="#curiosidades">Curiosidades</a>
+      <a href="#fatos">Fatos</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="controls" role="toolbar" aria-label="Controles">
+      <button id="themeToggle" class="theme-toggle" aria-pressed="false" title="Alternar modo claro/escuro">Modo Escuro</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" role="region" aria-labelledby="heroTitle">
+      <div class="hero-content">
+        <h2 id="heroTitle">Animais Marinhos em Extinção</h2>
+        <p class="lead">🌊 “Salvar o mar é salvar a vida.”</p>
+        <p><!-- RESUMO CURTO  -->Animais marinhos em extinção incluem espécies de grande porte como a baleia-azul e o tubarão-baleia, ameaçados por poluição e pesca predatória; tartarugas, raias e mamíferos aquáticos também enfrentam riscos.</p>
+
+        <div class="btn-row" role="group" aria-label="Ações principais">
+          <button id="abrirIA" class="btn" aria-label="Iniciar reconhecimento facial">Reconhecimento Facial</button>
+          <button id="btnAbrirChatbot" class="btn secondary" aria-label="Abrir chatbot">Abrir Chatbot</button>
+        </div>
+
+        <!-- Quick anchors -->
+        <p class="small" style="margin-top:10px">Navegue: <a href="#curiosidades">Curiosidades</a> · <a href="#fatos">Fatos</a> · <a href="#galeria">Galeria</a></p>
+      </div>
+
+      <div class="hero-img" aria-hidden="false">
+        <!-- TODO: Trocar a URL da imagem hero se desejar -->
+        <img src="https://peixecoruna.com/wp-content/uploads/2025/07/animais-marinhos-em-extincao.png" alt="Vistas do oceano com animais marinhos - ilustração do fundo do mar">
+      </div>
+    </section>
+
+    <!-- CURIOSIDADES -->
+    <section id="curiosidades" aria-labelledby="curTitle">
+      <h2 id="curTitle">Curiosidades</h2>
+      <div class="curiosidades">
+        <div class="curios-list" role="list">
+          <article class="curio" role="listitem">
+            <div class="icon" aria-hidden="true">🐬</div>
+            <p>1. A vaquita é o mamífero marinho mais raro do mundo.</p>
+          </article>
+
+          <article class="curio" role="listitem">
+            <div class="icon" aria-hidden="true">🐢</div>
+            <p>2. As tartarugas-de-pente ajudam a manter os recifes saudáveis.</p>
+          </article>
+
+          <article class="curio" role="listitem">
+            <div class="icon" aria-hidden="true">🦈</div>
+            <p>3. O tubarão-baleia é o maior peixe do planeta.</p>
+          </article>
+
+          <article class="curio" role="listitem">
+            <div class="icon" aria-hidden="true">🐋</div>
+            <p>4. Baleias-azuis têm o coração do tamanho de um carro.</p>
+          </article>
+
+          <article class="curio" role="listitem">
+            <div class="icon" aria-hidden="true">🪸</div>
+            <p>5. Corais são animais, não plantas — e abrigam milhares de espécies.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FATOS / CIÊNCIA -->
+    <section id="fatos" aria-labelledby="fatosTitle">
+      <h2 id="fatosTitle">Fatos & Ciência</h2>
+      <div class="fatos" role="list">
+        <article class="card" role="listitem" tabindex="0" aria-labelledby="f1">
+          <h3 id="f1">Poluição Marinha</h3>
+          <p>Mais de 8 milhões de toneladas de plástico chegam ao oceano por ano; animais confundem plástico com alimento e podem morrer sufocados ou intoxicados.</p>
+        </article>
+
+        <article class="card" role="listitem" tabindex="0" aria-labelledby="f2">
+          <h3 id="f2">Recifes de Corais</h3>
+          <p>Recifes abrigam cerca de 25% de todas as espécies marinhas e estão sendo afetados pelo branqueamento causado pelo aquecimento das águas.</p>
+        </article>
+
+        <article class="card" role="listitem" tabindex="0" aria-labelledby="f3">
+          <h3 id="f3">Pesca Predatória e Incidental</h3>
+          <p>Muitos animais, como tartarugas e raias, morrem como captura acidental em redes de pesca; práticas sustentáveis e áreas protegidas reduzem esse efeito.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" aria-labelledby="galTitle">
+      <h2 id="galTitle">Galeria</h2>
+      <div class="gallery" role="list">
+        <figure role="listitem">
+          <img src="https://static.nationalgeographicbrasil.com/files/styles/image_3200/public/nationalgeographic2679747.jpg?w=1900&h=1265" alt="Baleia nadando no oceano">
+          <figcaption class="caption">Baleia no oceano — símbolo de espécies ameaçadas.</figcaption>
+        </figure>
+
+        <figure role="listitem">
+          <img src="https://www.dci.com.br/wp-content/uploads/2020/10/Baleias-estao-em-risco-de-extincao-2-e1602321352793-1130x580.jpg" alt="Grupo de baleias">
+          <figcaption class="caption">Baleias — impacto da caça e poluição.</figcaption>
+        </figure>
+
+        <figure role="listitem">
+          <img src="https://mixme.com.br/wp-content/uploads/2023/06/tartaruga-marinha-e-um-dos-animais-marinhos-e-aquaticos-em-extincao-1-1024x683.jpg" alt="Tartaruga marinha na praia">
+          <figcaption class="caption">Tartaruga marinha — ameaças: lixo e pesca.</figcaption>
+        </figure>
+
+        <figure role="listitem">
+          <img src="https://s2-vidadebicho.glbimg.com/eoJnAA7FuZUjcVOAkIS4JwKqjkA=/0x0:640x315/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_fb623579cd474803aedbbbbae014af68/internal_photos/bs/2022/Q/O/5oHAQDT5qOI1NMLEi33g/2022-05-23-caquitas-podem-ser-salvas-da-extincao-aponta-estudo.jpeg" alt="Vaquita, marsopa rara">
+          <figcaption class="caption">Vaquita — um dos mamíferos marinhos mais ameaçados.</figcaption>
+        </figure>
+
+        <figure role="listitem">
+          <img src="https://imagens.ebc.com.br/vzZ0_HYr0a5QDAstUC5gASUTekg=/1170x700/smart/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/mamifero_inia_geoffrensis_boto-vermelho_diogo_lagroteria_0.jpg?itok=4piCxDRx" alt="Boto-cor-de-rosa em rio">
+          <figcaption class="caption">Boto-cor-de-rosa — impacto da pesca e da poluição do rio.</figcaption>
+        </figure>
+
+        <figure role="listitem">
+          <img src="https://caesegatos.com.br/wp-content/uploads/2020/11/animais_extincao_1.jpg" alt="Montagem de animais em risco">
+          <figcaption class="caption">Várias espécies marinhas e aquáticas em risco.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Perguntas Frequentes</h2>
+
+      <details>
+        <summary>O que significa “animal em extinção”?</summary>
+        <p>É uma espécie que corre risco de desaparecer da natureza.</p>
+      </details>
+
+      <details>
+        <summary>Quais animais marinhos estão mais ameaçados?</summary>
+        <p>Tartarugas marinhas, tubarões, baleias, corais e espécies como a vaquita.</p>
+      </details>
+
+      <details>
+        <summary>Por que os animais marinhos estão sumindo?</summary>
+        <p>Por poluição, pesca ilegal, captura incidental e aquecimento global.</p>
+      </details>
+
+      <details>
+        <summary>O plástico afeta os animais do mar?</summary>
+        <p>Sim — muitos engolem o plástico ou ficam presos em detritos e morrem.</p>
+      </details>
+
+      <details>
+        <summary>O que podemos fazer para ajudar?</summary>
+        <p>Reduzir o uso de plástico, apoiar áreas marinhas protegidas e respeitar leis de pesca.</p>
+      </details>
+    </section>
+
+    <!-- CTA -->
+    <section aria-labelledby="ctaTitle">
+      <h2 id="ctaTitle">Aprenda mais</h2>
+      <p>Curtiu o projeto? <a href="#galeria">Veja a galeria</a> ou <a href="#fatos">leia os fatos científicos</a>. <!-- TODO: link para material para download --> </p>
+    </section>
+
+    <!-- Créditos / Fontes -->
+    <aside aria-label="Créditos e fontes">
+      <h3>Créditos / Fontes</h3>
+      <ul>
+        <li>National Geographic Brasil — imagens e artigos.</li>
+        <li>Agência Brasil / EBC — imagens de botos e mamíferos.</li>
+        <li>PeixeCoruna — ilustrações e conteúdos (imagem hero).</li>
+        <li>Outras imagens: mixme.com.br, caesegatos.com.br, s2-vidadebicho.glbimg.com.</li>
+        <li><!-- TODO: adicionar referências bibliográficas e URLs completas se necessário --></li>
+      </ul>
+    </aside>
+
+  </main>
+
+  <!-- Chatbot aside (inicialmente oculto) -->
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+    <df-messenger
+      intent="WELCOME"
+      chat-title="Chatbot-IA"
+      agent-id="7e9ea28d-fc2a-4f18-a435-1d31267d9a34"
+      language-code="pt-br">
+    </df-messenger>
+
+
+  <!-- MODAL DE RECONHECIMENTO FACIAL -->
+<div id="cameraModal" class="modal-camera" aria-hidden="true">
+  <div class="modal-camera-content">
+    <button id="fecharModal" class="modal-camera-close" title="Fechar">❌</button>
+    <h2 class="modal-camera-title">Reconhecimento Facial</h2>
+    <div class="modal-video-wrap">
+      <video id="video" autoplay muted playsinline></video>
+    </div>
+    <div class="modal-camera-controls">
+      <button id="tirarFoto" class="modal-camera-btn" title="Tirar foto">📸 Tirar Foto</button>
+    </div>
+    <p id="modalStatus" class="modal-camera-status">Aguardando...</p>
+    <canvas id="fotoCanvas" style="display:none;"></canvas>
+  </div>
+</div>
+
+  <footer>
+    <div>© <span id="anoAtual"></span> OPERAÇÃO MARINHA — <a href="#heroTitle">Voltar ao topo</a></div>
+  </footer>
+<!-- Antes do fechamento do </body>, para importar o JS externo -->
+<script src="script.js"></script>
+  
+</body>
+</html>
